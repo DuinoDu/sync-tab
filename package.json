@@ -1,0 +1,31 @@
+{
+  "name": "atlas-sync-tab",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "chrome-extension"
+  ],
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "prisma:generate": "prisma generate",
+    "prisma:push": "prisma db push",
+    "build:extension": "npm run build --workspace chrome-extension"
+  },
+  "dependencies": {
+    "@prisma/client": "6.16.2",
+    "bcryptjs": "latest",
+    "next": "latest",
+    "react": "latest",
+    "react-dom": "latest",
+    "zod": "latest"
+  },
+  "devDependencies": {
+    "@types/node": "latest",
+    "@types/react": "latest",
+    "@types/react-dom": "latest",
+    "prisma": "6.16.2",
+    "typescript": "latest"
+  }
+}

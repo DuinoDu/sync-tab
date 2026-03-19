@@ -1,0 +1,46 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  password  String
+  apiToken  String   @unique @map("api_token")
+  devices   Device[]
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("users")
+}
+
+model Device {
+  id        String    @id @default(uuid())
+  userId    Int       @map("user_id")
+  name      String
+  lastSync  DateTime? @map("last_sync")
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tabs      Tab[]
+  createdAt DateTime  @default(now()) @map("created_at")
+
+  @@map("devices")
+}
+
+model Tab {
+  id         Int      @id @default(autoincrement())
+  deviceId   String   @map("device_id")
+  url        String
+  title      String?
+  faviconUrl String?  @map("favicon_url")
+  pinned     Boolean  @default(false)
+  windowId   Int?     @map("window_id")
+  tabIndex   Int?     @map("tab_index")
+  device     Device   @relation(fields: [deviceId], references: [id], onDelete: Cascade)
+  syncedAt   DateTime @default(now()) @map("synced_at")
+
+  @@map("tabs")
+}
